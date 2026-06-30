@@ -1,0 +1,174 @@
+---
+import ScrollRevealSection from '../islands/ScrollRevealSection.tsx';
+
+const features = [
+  {
+    eyebrow: "Materials ↗",
+    title: "Sustainably sourced, built to last",
+    description: "Every piece starts with responsibly harvested hardwood and premium upholstery. We never cut corners on what goes into your home.",
+    icon: `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="var(--color-ink-black)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4 L16 28"/><path d="M16 8 Q22 6 24 10 Q26 14 20 16"/><path d="M16 14 Q10 12 8 16 Q6 20 12 22"/><path d="M16 20 Q22 18 24 22 Q26 26 20 28"/></svg>`,
+  },
+  {
+    eyebrow: "Design ↗",
+    title: "Clean lines, warm character",
+    description: "Our design philosophy strips away the unnecessary. What's left is furniture with quiet presence — pieces that let your space breathe.",
+    icon: `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="var(--color-ink-black)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="20" height="20" rx="2"/><line x1="6" y1="16" x2="26" y2="16"/><line x1="16" y1="6" x2="16" y2="26"/><circle cx="11" cy="11" r="2"/></svg>`,
+  },
+  {
+    eyebrow: "Pricing ↗",
+    title: "Honest pricing, no markups",
+    description: "We sell direct to you. No showrooms, no middlemen. Premium furniture at prices that respect your budget.",
+    icon: `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="var(--color-ink-black)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 8 L16 24"/><path d="M12 12 L20 12 Q22 12 22 14 Q22 16 20 16 L12 16"/><path d="M12 20 L20 20 Q22 20 22 22 Q22 24 20 24 L12 24"/></svg>`,
+  },
+];
+---
+
+<section class="features" id="about">
+  <div class="features-bg"></div>
+  <div class="features-content">
+    <div class="features-header">
+      <span class="features-eyebrow">Why TENO ↗</span>
+      <div class="features-heading">
+        <ScrollRevealSection client:visible>Furniture with intention</ScrollRevealSection>
+      </div>
+      <p class="features-subtext">We believe good design should be accessible. Every piece is made with care, not excess.</p>
+    </div>
+
+    <div class="features-grid">
+      {features.map((feature) => (
+        <div class="feature-card">
+          <div class="feature-icon" set:html={feature.icon} />
+          <span class="feature-eyebrow">{feature.eyebrow}</span>
+          <h3 class="feature-title">{feature.title}</h3>
+          <p class="feature-desc">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    position: relative;
+    padding: 64px 24px;
+  }
+
+  .features-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: radial-gradient(circle, var(--color-ink-black) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .features-content {
+    position: relative;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+  }
+
+  .features-header {
+    margin-bottom: 64px;
+  }
+
+  .features-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-ink-black);
+  }
+
+  .features-heading {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2.16px;
+    color: var(--color-ink-black);
+    margin-bottom: 16px;
+  }
+
+  .features-subtext {
+    font-size: 18px;
+    color: var(--color-stone);
+    max-width: 480px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .feature-card {
+    padding: 28px;
+    border-radius: 8px;
+    background: var(--color-paper-white);
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: var(--color-warm-parchment);
+    border: 1px solid var(--color-soft-linen);
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover .feature-icon {
+    background: #f5f4f0;
+  }
+
+  .feature-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-ink-black);
+  }
+
+  .feature-title {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.88px;
+    color: var(--color-ink-black);
+    margin-bottom: 12px;
+  }
+
+  .feature-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-stone);
+  }
+
+  @media (min-width: 640px) {
+    .features {
+      padding: 80px 32px;
+    }
+    .features-heading {
+      font-size: 42px;
+      letter-spacing: -2.52px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .features {
+      padding: 96px 48px;
+    }
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

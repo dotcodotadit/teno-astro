@@ -1,0 +1,174 @@
+---
+import ScrollRevealSection from '../islands/ScrollRevealSection.tsx';
+
+const products = [
+  { name: "Oslo Lounge Chair", price: "$890", category: "Seating", image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&h=450&fit=crop&q=80" },
+  { name: "Kemi Dining Table", price: "$1,240", category: "Tables", image: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=600&h=450&fit=crop&q=80" },
+  { name: "Raku Side Table", price: "$420", category: "Tables", image: "https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=600&h=450&fit=crop&q=80" },
+  { name: "Mori Bookshelf", price: "$760", category: "Storage", image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=450&fit=crop&q=80" },
+  { name: "Sora Sofa", price: "$1,680", category: "Seating", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=450&fit=crop&q=80" },
+  { name: "Hana Floor Lamp", price: "$310", category: "Lighting", image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&h=450&fit=crop&q=80" },
+];
+---
+
+<section class="products" id="collection">
+  <div class="products-content">
+    <div class="products-header">
+      <span class="products-eyebrow">Collection ↗</span>
+      <div class="products-heading">
+        <ScrollRevealSection client:visible>Our most loved pieces</ScrollRevealSection>
+      </div>
+      <p class="products-subtext">Designed for real life. Each piece balances form and function without compromise.</p>
+    </div>
+
+    <div class="products-grid">
+      {products.map((product) => (
+        <div class="product-card">
+          <div class="product-image-wrapper">
+            <img
+              src={product.image}
+              alt={product.name}
+              class="product-image"
+              loading="lazy"
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-name">{product.name}</h3>
+              <span class="product-category">{product.category}</span>
+            </div>
+            <span class="product-price">{product.price}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 64px 24px;
+    border-top: 1px solid var(--color-soft-linen);
+  }
+
+  .products-content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+  }
+
+  .products-header {
+    margin-bottom: 56px;
+  }
+
+  .products-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-ink-black);
+  }
+
+  .products-heading {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2.16px;
+    color: var(--color-ink-black);
+    margin-bottom: 16px;
+  }
+
+  .products-subtext {
+    font-size: 18px;
+    color: var(--color-stone);
+    max-width: 480px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .product-card {
+    cursor: pointer;
+  }
+
+  .product-image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: var(--color-paper-white);
+    border: 1px solid var(--color-soft-linen);
+    transition: all 0.3s;
+  }
+
+  .product-card:hover .product-image-wrapper {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  .product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .product-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+    transition: opacity 0.2s;
+  }
+
+  .product-card:hover .product-name {
+    opacity: 0.7;
+  }
+
+  .product-category {
+    font-size: 13px;
+    color: var(--color-stone);
+  }
+
+  .product-price {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+  }
+
+  @media (min-width: 640px) {
+    .products {
+      padding: 80px 32px;
+    }
+    .products-heading {
+      font-size: 42px;
+      letter-spacing: -2.52px;
+    }
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .products {
+      padding: 96px 48px;
+    }
+    .products-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

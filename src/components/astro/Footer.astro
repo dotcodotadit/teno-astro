@@ -1,0 +1,350 @@
+---
+const footerLinks = {
+  Shop: ["All Products", "Seating", "Tables", "Storage", "Lighting"],
+  Company: ["Our Story", "Sustainability", "Careers", "Press"],
+  Support: ["Shipping", "Returns", "Care Guide", "FAQ", "Contact"],
+};
+---
+
+<footer class="footer" id="contact">
+  <div class="footer-content">
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <h3 class="footer-newsletter-heading">Stay in the loop</h3>
+      <p class="footer-newsletter-text">New arrivals, design tips, and exclusive offers — straight to your inbox.</p>
+      <form class="footer-newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="your@email.com" required class="footer-newsletter-input" />
+        <button type="submit" class="footer-newsletter-button">Subscribe</button>
+      </form>
+      <div class="footer-newsletter-success" id="newsletter-success" style="display: none;">
+        ✓ Thanks for subscribing!
+      </div>
+    </div>
+
+    <!-- Footer grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-name">TENO</a>
+        <p class="footer-brand-desc">Modern furniture designed for everyday living. Crafted with intention, priced with honesty.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Instagram">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Pinterest">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 4.991 3.657 9.128 8.438 9.879-.046-.75-.088-1.903.018-2.72.096-.744.617-4.726.617-4.726s-.157-.315-.157-.78c0-.731.424-1.277.951-1.277.449 0 .665.337.665.741 0 .451-.287 1.125-.435 1.749-.124.523.262.949.778.949.934 0 1.652-.985 1.652-2.406 0-1.258-.903-2.136-2.192-2.136-1.494 0-2.371 1.122-2.371 2.283 0 .452.174.937.391 1.2a.156.156 0 01.036.149c-.04.166-.129.523-.146.596-.023.096-.075.116-.174.07-.651-.303-1.058-1.254-1.058-2.018 0-1.644 1.194-3.155 3.442-3.155 1.807 0 3.212 1.288 3.212 3.01 0 1.795-1.132 3.242-2.705 3.242-.529 0-1.026-.275-1.196-.6l-.325 1.239c-.118.453-.436 1.019-.649 1.365A12 12 0 0024 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Twitter">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      {Object.entries(footerLinks).map(([category, links]) => (
+        <div class="footer-links">
+          <h4 class="footer-links-title">{category}</h4>
+          <ul class="footer-links-list">
+            {links.map((link) => (
+              <li><a href="#" class="footer-link">{link}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="footer-contact">
+        <h4 class="footer-links-title">Contact</h4>
+        <div class="footer-contact-list">
+          <span class="footer-contact-item">hello@teno.design</span>
+          <span class="footer-contact-item">+62 21 1234 5678</span>
+          <span class="footer-contact-item">Jakarta, Indonesia</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2026 TENO. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#" class="footer-legal-link">Privacy</a>
+        <a href="#" class="footer-legal-link">Terms</a>
+        <a href="#" class="footer-legal-link">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</footer>
+
+<style>
+  .footer {
+    padding: 64px 24px 24px;
+    border-top: 1px solid var(--color-soft-linen);
+    background: var(--color-paper-white);
+    position: relative;
+  }
+
+  .footer-content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+  }
+
+  .footer-newsletter {
+    text-align: center;
+    padding: 48px 24px;
+    margin-bottom: 56px;
+    border-radius: 16px;
+    background: var(--color-warm-parchment);
+    border: 1px solid var(--color-soft-linen);
+  }
+
+  .footer-newsletter-heading {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1.12px;
+    color: var(--color-ink-black);
+    margin-bottom: 12px;
+  }
+
+  .footer-newsletter-text {
+    font-size: 16px;
+    color: var(--color-stone);
+    max-width: 400px;
+    margin: 0 auto 32px;
+  }
+
+  .footer-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .footer-newsletter-input {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    border: 1px solid var(--color-soft-linen);
+    background: var(--color-paper-white);
+    color: var(--color-ink-black);
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+
+  .footer-newsletter-input:focus {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .footer-newsletter-button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .footer-newsletter-button:hover {
+    opacity: 0.8;
+  }
+
+  .footer-newsletter-success {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+
+  .footer-brand-name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-black);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-stone);
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-stone);
+    background: var(--color-warm-parchment);
+    border: 1px solid var(--color-soft-linen);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .footer-social-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .footer-links-title {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-black);
+    margin-bottom: 20px;
+  }
+
+  .footer-links-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-link {
+    font-size: 14px;
+    color: var(--color-stone);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .footer-link:hover {
+    opacity: 0.6;
+  }
+
+  .footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-contact-item {
+    font-size: 14px;
+    color: var(--color-stone);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-soft-linen);
+  }
+
+  .footer-copyright {
+    font-size: 13px;
+    color: var(--color-ash);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-legal-link {
+    font-size: 13px;
+    color: var(--color-ash);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .footer-legal-link:hover {
+    opacity: 0.6;
+  }
+
+  .back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    border: none;
+    box-shadow: var(--shadow-subtle);
+    cursor: pointer;
+    z-index: 50;
+    transition: all 0.2s;
+  }
+
+  .back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 640px) {
+    .footer {
+      padding: 80px 32px 32px;
+    }
+    .footer-newsletter {
+      padding: 56px 32px;
+    }
+    .footer-newsletter-heading {
+      font-size: 32px;
+    }
+    .footer-newsletter-form {
+      flex-direction: row;
+    }
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer {
+      padding: 96px 48px 32px;
+    }
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+  }
+</style>
+
+<script>
+  // Newsletter form
+  const form = document.getElementById('newsletter-form');
+  const success = document.getElementById('newsletter-success');
+  
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (form) {
+      form.style.display = 'none';
+      if (success) success.style.display = 'block';
+    }
+  });
+
+  // Back to top
+  const backToTop = document.getElementById('back-to-top');
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

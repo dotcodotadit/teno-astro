@@ -1,0 +1,202 @@
+---
+const navLinks = [
+  { label: "Collection", href: "#collection" },
+  { label: "About", href: "#about" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<nav class="navbar">
+  <!-- Desktop nav -->
+  <div class="navbar-desktop">
+    <a href="/" class="navbar-brand">TENO</a>
+    <div class="navbar-links">
+      {navLinks.map((link) => (
+        <a href={link.href} class="navbar-link">{link.label}</a>
+      ))}
+    </div>
+    <a href="#contact" class="navbar-cta">Shop Now</a>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="navbar-mobile">
+    <a href="/" class="navbar-brand">TENO</a>
+    <button class="navbar-toggle" aria-label="Toggle menu" id="nav-toggle">
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div class="navbar-dropdown" id="nav-dropdown">
+    {navLinks.map((link) => (
+      <a href={link.href} class="navbar-dropdown-link">{link.label}</a>
+    ))}
+    <a href="#contact" class="navbar-dropdown-cta">Shop Now</a>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: 100%;
+    max-width: 720px;
+    padding: 0 16px;
+  }
+
+  .navbar-desktop {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: var(--color-paper-white);
+    border-radius: 100px;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .navbar-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--color-paper-white);
+    border-radius: 100px;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .navbar-brand {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-black);
+    text-decoration: none;
+  }
+
+  .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .navbar-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .navbar-link:hover {
+    opacity: 0.6;
+  }
+
+  .navbar-cta {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 20px;
+    border-radius: 100px;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .navbar-cta:hover {
+    opacity: 0.8;
+  }
+
+  .navbar-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .navbar-toggle-line {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--color-ink-black);
+    transition: all 0.3s;
+  }
+
+  .navbar-dropdown {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+    padding: 20px 24px;
+    background: var(--color-paper-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .navbar-dropdown.open {
+    display: flex;
+  }
+
+  .navbar-dropdown-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .navbar-dropdown-link:hover {
+    opacity: 0.6;
+  }
+
+  .navbar-dropdown-cta {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 100px;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.2s;
+  }
+
+  .navbar-dropdown-cta:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    .navbar-desktop {
+      display: flex;
+    }
+    .navbar-mobile {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const dropdown = document.getElementById('nav-dropdown');
+  
+  toggle?.addEventListener('click', () => {
+    dropdown?.classList.toggle('open');
+  });
+
+  // Close dropdown when clicking a link
+  dropdown?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      dropdown?.classList.remove('open');
+    });
+  });
+</script>

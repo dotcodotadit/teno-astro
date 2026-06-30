@@ -1,0 +1,68 @@
+---
+const stats = [
+  { number: "500+", label: "Products crafted" },
+  { number: "15", label: "Countries shipped" },
+  { number: "2,400+", label: "Happy homes" },
+  { number: "4.9", label: "Average rating" },
+];
+---
+
+<section class="stats">
+  <div class="stats-content">
+    {stats.map((stat) => (
+      <div class="stat-item">
+        <span class="stat-number">{stat.number}</span>
+        <span class="stat-label">{stat.label}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stats {
+    padding: 64px 24px;
+    border-top: 1px solid var(--color-soft-linen);
+    background: var(--color-paper-white);
+  }
+
+  .stats-content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 40px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--color-ink-black);
+    letter-spacing: -2px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--color-stone);
+  }
+
+  @media (min-width: 640px) {
+    .stats {
+      padding: 80px 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stats {
+      padding: 96px 48px;
+    }
+    .stats-content {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

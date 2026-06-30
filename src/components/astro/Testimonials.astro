@@ -1,0 +1,177 @@
+---
+import ScrollRevealSection from '../islands/ScrollRevealSection.tsx';
+
+const testimonials = [
+  {
+    quote: "The Oslo chair completely changed our living room. It's the first thing guests notice — and the last place they want to leave.",
+    name: "Sarah K.",
+    role: "Interior Designer, Jakarta",
+    rating: 5,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&q=80",
+  },
+  {
+    quote: "I was skeptical about buying furniture online, but the quality exceeded everything. The Kemi table is stunning in person.",
+    name: "David R.",
+    role: "Homeowner, Bandung",
+    rating: 5,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&q=80",
+  },
+  {
+    quote: "Finally, furniture that looks premium without the premium markup. TENO's direct-to-consumer model really works.",
+    name: "Maya L.",
+    role: "Architect, Surabaya",
+    rating: 5,
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&q=80",
+  },
+];
+---
+
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-content">
+    <div class="testimonials-header">
+      <span class="testimonials-eyebrow">Testimonials ↗</span>
+      <div class="testimonials-heading">
+        <ScrollRevealSection client:visible>Loved by real homes</ScrollRevealSection>
+      </div>
+      <p class="testimonials-subtext">Don't take our word for it. Here's what our customers have to say.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      {testimonials.map((t) => (
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            {Array.from({ length: t.rating }).map(() => (
+              <span>★</span>
+            ))}
+          </div>
+          <p class="testimonial-quote">"{t.quote}"</p>
+          <div class="testimonial-author">
+            <img src={t.avatar} alt={t.name} class="testimonial-avatar" loading="lazy" width="40" height="40" />
+            <div>
+              <span class="testimonial-name">{t.name}</span>
+              <span class="testimonial-role">{t.role}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding: 64px 24px;
+    border-top: 1px solid var(--color-soft-linen);
+    background: var(--color-paper-white);
+  }
+
+  .testimonials-content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    margin-bottom: 56px;
+  }
+
+  .testimonials-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-ink-black);
+  }
+
+  .testimonials-heading {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -2.16px;
+    color: var(--color-ink-black);
+    margin-bottom: 16px;
+  }
+
+  .testimonials-subtext {
+    font-size: 18px;
+    color: var(--color-stone);
+    max-width: 480px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    padding: 28px;
+    border-radius: 8px;
+    background: var(--color-warm-parchment);
+    border: 1px solid var(--color-soft-linen);
+    transition: all 0.3s;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--color-ink-black);
+  }
+
+  .testimonial-quote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink-black);
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonial-name {
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    color: var(--color-ink-black);
+  }
+
+  .testimonial-role {
+    font-size: 13px;
+    color: var(--color-stone);
+  }
+
+  @media (min-width: 640px) {
+    .testimonials {
+      padding: 80px 32px;
+    }
+    .testimonials-heading {
+      font-size: 42px;
+      letter-spacing: -2.52px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials {
+      padding: 96px 48px;
+    }
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+const logos = ["IKEA", "Muji", "HAY", "Fritz Hansen", "Karimoku", "USM"];
+---
+
+<section class="logo-strip">
+  <div class="logo-strip-content">
+    <span class="logo-strip-label">Inspired by the best in design</span>
+    <div class="logo-strip-logos">
+      {logos.map((logo) => (
+        <span class="logo-strip-logo">{logo}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .logo-strip {
+    padding: 40px 24px;
+    border-top: 1px solid var(--color-soft-linen);
+  }
+
+  .logo-strip-content {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .logo-strip-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+  }
+
+  .logo-strip-logos {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logo-strip-logo {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-ash);
+  }
+
+  @media (min-width: 640px) {
+    .logo-strip-content {
+      flex-direction: row;
+      gap: 32px;
+    }
+  }
+</style>

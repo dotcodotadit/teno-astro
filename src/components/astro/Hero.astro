@@ -1,0 +1,319 @@
+---
+import { Image } from 'astro:assets';
+import ParticlesBackground from '../islands/ParticlesBackground.tsx';
+import BlurTextHeading from '../islands/BlurTextHeading.tsx';
+---
+
+<section class="hero">
+  <!-- Particles background -->
+  <ParticlesBackground client:load particleCount={80} speed={0.03} />
+
+  <!-- Abstract geometric background -->
+  <div class="hero-shapes" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <circle cx="950" cy="120" r="180" stroke="var(--color-soft-linen)" stroke-width="1" opacity="0.6" />
+      <circle cx="950" cy="120" r="120" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.4" />
+      <circle cx="180" cy="200" r="60" stroke="var(--color-soft-linen)" stroke-width="1" opacity="0.5" />
+      <line x1="0" y1="350" x2="300" y2="150" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.3" />
+      <line x1="0" y1="400" x2="250" y2="200" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.2" />
+      <rect x="100" y="480" width="120" height="80" rx="4" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.3" />
+      <line x1="1050" y1="350" x2="1050" y2="410" stroke="var(--color-soft-linen)" stroke-width="1" opacity="0.4" />
+      <line x1="1020" y1="380" x2="1080" y2="380" stroke="var(--color-soft-linen)" stroke-width="1" opacity="0.4" />
+      <path d="M580 60 L620 120 L540 120 Z" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.3" fill="none" />
+      <path d="M500 600 Q600 540 700 600" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.3" fill="none" />
+      <path d="M1100 250 L1130 280 L1100 310 L1070 280 Z" stroke="var(--color-soft-linen)" stroke-width="0.5" opacity="0.35" fill="none" />
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-grid">
+      <!-- Left - Text -->
+      <div class="hero-text">
+        <div class="hero-pill">
+          <span>New</span>
+          <span class="hero-pill-sub">— Spring Collection 2026</span>
+        </div>
+
+        <div class="hero-heading">
+          <BlurTextHeading client:load text="Design That Feels Like Home" delay={150} />
+        </div>
+
+        <p class="hero-subtext">
+          TENO crafts modern, thoughtfully designed furniture for everyday
+          living. Clean lines, warm materials, and prices that make sense.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#collection" class="hero-cta">Browse Collection</a>
+          <a href="#about" class="editorial-link hero-link">Our Story ↗</a>
+        </div>
+
+        <div class="hero-social">
+          <div class="hero-avatars">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=72&h=72&fit=crop&q=80" alt="User" class="hero-avatar" loading="eager" />
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=72&h=72&fit=crop&q=80" alt="User" class="hero-avatar" loading="eager" />
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=72&h=72&fit=crop&q=80" alt="User" class="hero-avatar" loading="eager" />
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=72&h=72&fit=crop&q=80" alt="User" class="hero-avatar" loading="eager" />
+          </div>
+          <div class="hero-rating">
+            <span>★★★★★</span>
+            <span class="hero-rating-text">4.9 (2.4k+)</span>
+          </div>
+          <span class="hero-trust">Trusted by 2,400+ homes</span>
+        </div>
+      </div>
+
+      <!-- Right - Image -->
+      <div class="hero-image-wrapper">
+        <img
+          src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=1000&fit=crop&q=80"
+          alt="Modern sofa in a living room"
+          class="hero-image"
+          loading="eager"
+        />
+        <div class="hero-image-overlay"></div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-line">
+        <div class="hero-scroll-line-inner"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-shapes svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 112px 24px 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2s both;
+  }
+
+  .hero-pill-sub {
+    opacity: 0.8;
+  }
+
+  .hero-heading {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -2.64px;
+    color: var(--color-ink-black);
+    margin-bottom: 24px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+  }
+
+  .hero-subtext {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-stone);
+    max-width: 420px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.4s both;
+  }
+
+  .hero-cta {
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 8px;
+    background: var(--color-ink-black);
+    color: var(--color-paper-white);
+    text-decoration: none;
+    box-shadow: var(--shadow-subtle);
+    transition: opacity 0.2s;
+  }
+
+  .hero-cta:hover {
+    opacity: 0.85;
+  }
+
+  .hero-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-black);
+    text-decoration: none;
+  }
+
+  .hero-social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.6s both;
+  }
+
+  .hero-avatars {
+    display: flex;
+    margin-right: -4px;
+  }
+
+  .hero-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--color-paper-white);
+    object-fit: cover;
+    margin-right: -8px;
+  }
+
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-ink-black);
+  }
+
+  .hero-rating-text {
+    font-weight: 500;
+  }
+
+  .hero-trust {
+    font-size: 12px;
+    color: var(--color-stone);
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 2.3s both;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(250, 249, 246, 0.2) 0%, transparent 40%);
+  }
+
+  .hero-scroll {
+    display: none;
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3s both;
+  }
+
+  .hero-scroll-text {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-ash);
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 32px;
+    overflow: hidden;
+    background: var(--color-soft-linen);
+  }
+
+  .hero-scroll-line-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--color-ink-black);
+    animation: scrollLine 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  @media (min-width: 640px) {
+    .hero-content {
+      padding: 128px 32px 80px;
+    }
+    .hero-heading {
+      font-size: 52px;
+      letter-spacing: -3.12px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-content {
+      padding: 144px 48px 96px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .hero-heading {
+      font-size: 68px;
+      letter-spacing: -4.08px;
+    }
+    .hero-image-wrapper {
+      aspect-ratio: 4 / 5;
+    }
+    .hero-scroll {
+      display: flex;
+    }
+  }
+</style>
